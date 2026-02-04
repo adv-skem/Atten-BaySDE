@@ -1,0 +1,9 @@
+PDEformer9.py Attention.py Netformer.py  Netformer原始注意力机制+隐式时间更新
+initialformer.py  Netformer原始一阶欧拉注意力机制
+EXP.py 指数积分时间窗口机制
+CNSDE.py 隐式时间更新+随机变量解释预测方差
+SDE.py 欧拉时间更新+随机变量解释预测方差
+LSTM.py 长短期预测时间序列
+LSTM_Variance.py 长短期预测时间序列+随机变量解释预测方差
+VAR.py 朴素预测
+TCN.py 卷积神经网络预测

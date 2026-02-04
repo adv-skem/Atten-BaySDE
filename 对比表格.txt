@@ -1,0 +1,120 @@
+单文件训练预测
+同类型多文件训练预测
+单文件A类型训练 B类型预测
+多文件A类型训练 B类型预测
+
+注意力下游分类
+
+时间空间  动态静态 线性非线性
+
+
+非常好，这一步已经是论文级别的结构设计了。
+下面我会严格以 VAR 作为最低门槛（floor baseline），并从你指定的四个维度：
+
+线性 / 非线性 × 时间 / 空间 × 静态 / 动态
+
+给你一个清晰、可直接写进论文的对比表格，并附上解释用语。
+
+一、对比维度定义（用于方法学说明）
+
+在列表之前，先把维度定义清楚（这一步 reviewer 很看重）：
+
+线性 / 非线性
+是否仅使用线性映射（矩阵乘法）描述动力学
+
+时间建模（Temporal）
+是否显式建模时间依赖（AR / RNN / Transformer）
+
+空间建模（Spatial）
+是否显式建模 ROI–ROI 交互
+
+静态 / 动态结构
+模型中 ROI 之间的耦合关系是否随时间变化或可学习
+
+二、以 VAR 为最低门槛的对比表（核心表格）
+
+Table X. Comparison of time-series prediction models
+
+Model	Linear	Nonlinear	Temporal	Spatial	Static Structure	Dynamic Structure
+VAR (baseline)	✓	✗	✓	✓	✓	✗
+AR(1)	✓	✗	✓	✗	✓	✗
+LSTM	✗	✓	✓	✗	–	–
+GCN + LSTM	✗	✓	✓	✓	✓	✗
+Attention (NetFormer)	✗	✓	✓	✓	✗	✓
+
+注：
+“–” 表示该模型不显式建模该结构。
+
+三、每一行的方法学解读（可直接写论文）
+1️⃣ VAR（最低门槛 baseline）
+
+线性：所有关系是线性映射
+
+时间：显式 AR 结构
+
+空间：全 ROI 耦合矩阵
+
+静态结构：系数矩阵固定
+
+VAR serves as the minimal baseline that captures both temporal dependency and static inter-regional coupling.
+
+2️⃣ AR(1)
+
+仅建模 单 ROI 时间依赖
+
+无空间信息
+
+Included to isolate the contribution of spatial interactions.
+
+3️⃣ LSTM（非线性时间）
+
+强非线性时间建模
+
+无显式空间交互
+
+Evaluates whether nonlinear temporal dynamics alone are sufficient for prediction.
+
+4️⃣ GCN + LSTM（静态空间 + 非线性时间）
+
+空间：固定 FC 图
+
+时间：非线性 RNN
+
+Incorporates static spatial priors into nonlinear temporal modeling.
+
+5️⃣ Attention / Transformer（动态时空）
+
+空间权重 随时间变化
+
+数据驱动、可解释
+
+Enables dynamic, data-driven modeling of spatiotemporal interactions.
+
+四、从“能力递进”的角度再给一个总结表（非常有用）
+
+Table Y. Modeling capability hierarchy
+
+Capability	VAR	LSTM	GCN+LSTM	Attention
+Linear temporal	✓	✗	✗	✗
+Nonlinear temporal	✗	✓	✓	✓
+Static spatial	✓	✗	✓	✗
+Dynamic spatial	✗	✗	✗	✓
+Interpretability	High	Medium	Medium	High
+五、你可以用的一段标准论文表述（直接可用）
+
+We benchmarked our model against a vector autoregressive (VAR) model as the minimal baseline capturing both temporal dependency and static inter-regional interactions. Additional baselines progressively introduce nonlinear temporal modeling (LSTM), static spatial priors (GCN+LSTM), and fully dynamic spatiotemporal interactions (attention-based models). This hierarchy allows us to disentangle the contributions of nonlinearity, temporal dynamics, and spatial coupling.
+
+六、如果你想再进一步“拉开差距”（不是必须）
+
+你已经有一个非常清晰的对比框架。如果你愿意，我可以帮你：
+
+把这个表 和你的实验结果数值合并
+
+给你一个 Figure：模型能力 vs 预测性能
+
+帮你写 Discussion 段落（为什么 VAR 是强 baseline）
+
+设计 消融实验（固定 vs 动态空间）
+
+你只需要告诉我：
+👉 下一步你是写论文，还是继续补实验？

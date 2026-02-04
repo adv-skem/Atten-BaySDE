@@ -1,0 +1,13 @@
+{
+  "data_dir": "/work/home/scnwxs4bdd/users/shao_yuan/GZX/matfiles1", 
+  "save_dir": "./results_lossedit_1_dirk",
+  "window_size": 8,
+  "train_split": 0.8,
+  "batch_size": 80,
+  "num_epochs": 800,
+  "learning_rate": 0.0005,
+  "seeds": [0],
+  "mode": "implicit",
+  "rk_order": 1,
+  "device": "cuda"
+}
